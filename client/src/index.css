@@ -1,0 +1,288 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brutalist-black: #000000;
+    --brutalist-white: #ffffff;
+    --brutalist-gray: #1a1a1a;
+    --brutalist-accent: #22c55e; 
+    --brutalist-gray-light: #e5e5e5;
+    --brutalist-gray-border: #333333;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: "JetBrains Mono", monospace;
+  }
+
+  body {
+    background-color: var(--brutalist-white);
+    color: var(--brutalist-black);
+    margin: 0;
+    padding: 0;
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #121212;
+    color: #f3f4f6;
+  }
+
+  html.dark header {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  html.dark aside {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  html.dark .brutalist-card,
+  html.dark div[class*="border-2 border-black"] {
+    background-color: #1a1a1a;
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  html.dark input {
+    background-color: #262626 !important;
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+  }
+
+
+  html.dark .theme-toggle-button {
+    background-color: #000000 !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  html.dark .theme-toggle-button:hover {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+  }
+
+  html.dark .theme-toggle-button .sun-icon {
+    color: #fde047 !important;
+  }
+
+  html.dark .theme-toggle-button .moon-icon {
+    color: #fde047 !important;
+  }
+
+  
+  html.dark ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb {
+    background: #ffffff;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #e5e5e5;
+  }
+
+  
+  html.dark ::selection {
+    background-color: var(--brutalist-accent);
+    color: var(--brutalist-black);
+  }
+
+ 
+  html.dark button:not(.theme-toggle-button),
+  html.dark .btn,
+  html.dark [class*="bg-white"]:not(.theme-toggle-button) {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  html.dark button:hover:not(.theme-toggle-button):not(:disabled),
+  html.dark .btn:hover:not(.theme-toggle-button):not(:disabled) {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  html.dark .bg-gray-100,
+  html.dark .bg-gray-50 {
+    background-color: #262626 !important;
+  }
+
+  html.dark .text-black {
+    color: #ffffff !important;
+  }
+
+  html.dark .text-gray-600,
+  html.dark .text-slate-500 {
+    color: #a3a3a3 !important;
+  }
+
+  html.dark .border-black {
+    border-color: #ffffff !important;
+  }
+
+  html.dark .border-gray-200,
+  html.dark .border-gray-300 {
+    border-color: #404040 !important;
+  }
+
+  html.dark .bg-yellow-400 {
+    background-color: var(--brutalist-accent) !important;
+  }
+
+  html.dark .focus\\:bg-yellow-400:focus,
+  html.dark input:focus {
+    background-color: #262626 !important;
+    border-color: var(--brutalist-accent) !important;
+    box-shadow: 3px 3px 0 var(--brutalist-accent) !important;
+  }
+
+  /* Brutalist focus ring for dark mode */
+  html.dark *:focus-visible {
+    outline: 2px solid var(--brutalist-accent) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Dropdown menus in dark mode */
+  html.dark [class*="absolute"][class*="border-2"][class*="bg-white"] {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+  }
+
+  html.dark [class*="absolute"][class*="border-2"][class*="bg-white"] > * {
+    color: #ffffff !important;
+  }
+
+  html.dark
+    [class*="absolute"][class*="border-2"][class*="bg-white"]
+    > *:hover {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Border accent for active items in dark mode */
+  html.dark .border-\\[var\\(--brutalist-accent\\)\\] {
+    border-color: var(--brutalist-accent) !important;
+  }
+
+  /* Brutalist Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--brutalist-gray-light);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--brutalist-black);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brutalist-gray);
+  }
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.1s linear forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.1s linear forwards;
+}
+
+
+.brutalist-border {
+  border: 2px solid var(--brutalist-black);
+}
+
+.brutalist-border-right {
+  border-right: 2px solid var(--brutalist-black);
+}
+
+.brutalist-border-bottom {
+  border-bottom: 2px solid var(--brutalist-black);
+}
+
+.brutalist-heading {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.brutalist-button {
+  border: 2px solid var(--brutalist-black);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.05s linear;
+}
+
+.brutalist-button:hover {
+  background-color: var(--brutalist-black);
+  color: var(--brutalist-white);
+}
+
+.brutalist-button:active {
+  transform: translate(1px, 1px);
+}
+
+.brutalist-button.primary {
+  background-color: var(--brutalist-accent);
+  color: var(--brutalist-black);
+}
+
+.brutalist-button.primary:hover {
+  background-color: #166534;
+  
+}
+
+.brutalist-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--brutalist-black);
+  background-color: var(--brutalist-white);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.05s linear;
+}
+
+.brutalist-input:focus {
+  border-color: var(--brutalist-accent);
+  box-shadow: 3px 3px 0 var(--brutalist-accent);
+}
+
+.brutalist-card {
+  background-color: var(--brutalist-white);
+  border: 2px solid var(--brutalist-black);
+  padding: 16px;
+}
