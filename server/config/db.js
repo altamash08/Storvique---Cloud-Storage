@@ -93,6 +93,12 @@ export async function initDB() {
             `,
       sql`CREATE INDEX IF NOT EXISTS idx_file_versions_file ON file_versions (file_id, version_num DESC)`,
       sql`CREATE INDEX IF NOT EXISTS idx_activity_logs_user ON activity_logs (user_id, created_at DESC)`,
+      // Self-healing column backfill for existing databases (CREATE TABLE IF NOT EXISTS
+      // never adds columns to an existing table). Keeps deployed Neon DB in sync.
+      sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS theme VARCHAR(10) NOT NULL DEFAULT 'light'`,
+      sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS language VARCHAR(5) NOT NULL DEFAULT 'en'`,
+      sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_password_token VARCHAR(128)`,
+      sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS reset_password_expires TIMESTAMPTZ`,
       sql`CREATE INDEX IF NOT EXISTS idx_folders_owner_parent  ON folders (owner_id, parent_id, is_trashed)`,
       sql`CREATE INDEX IF NOT EXISTS idx_folders_owner_trashed ON folders (owner_id, is_trashed)`,
       sql`CREATE INDEX IF NOT EXISTS idx_folders_path          ON folders USING GIN (path)`,
